@@ -1,0 +1,276 @@
+/* 基础设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: #0e0f10;
+    color: #222;
+  }
+  
+  /* 顶部导航 */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(18, 18, 18, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f5f0e8;
+  }
+  
+  .nav a {
+    margin-left: 24px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #e0ded8;
+    position: relative;
+  }
+  
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: #c9a663;
+    transition: width 0.2s ease;
+  }
+  
+  .nav a:hover::after {
+    width: 100%;
+  }
+  
+  /* Hero 轮播区 */
+  .hero {
+    position: relative;
+    margin-top: 64px; /* 为导航留空间 */
+    height: 80vh;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  
+  .hero-slider {
+    height: 100%;
+    position: relative;
+  }
+  
+/* 单个 Slide */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.8s ease, transform 1s ease;
+    background-size: cover;
+    background-position: center;
+  }
+  
+  
+  /* 深色蒙版，增加高档感 */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 50%),
+                linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+  }
+  
+  /* 当前显示的 slide */
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
+
+
+  /* 文本内容 */
+  .hero-content {
+    position: relative;
+    max-width: 800px;
+    padding: 0 24px;
+    color: #ffffff;
+  }
+  
+  .hero-content h1 {
+    font-size: 40px;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+  
+  .hero-content p {
+    font-size: 18px;
+    color: #d6d6d6;
+    margin-bottom: 28px;
+  }
+  
+  /* 按钮 */
+  .hero-buttons {
+    display: inline-flex;
+    gap: 16px;
+  }
+  
+  .btn {
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary {
+    background: #3c5f46; /* 深墨绿 */
+    color: #fff;
+    border-color: #3c5f46;
+  }
+  
+  .btn-primary:hover {
+    background: #2f4a36;
+    border-color: #c9a663;
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: #f5f0e8;
+    border-color: #f5f0e8;
+  }
+  
+  .btn-outline:hover {
+    color: #1b1b1b;
+    background: #f5f0e8;
+  }
+  
+  /* 轮播小圆点 */
+  .hero-dots {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #e5dfd0;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .dot.active {
+    background: #c9a663;
+    border-color: #c9a663;
+    transform: scale(1.1);
+  }
+  
+  /* 下方普通区块 */
+  .section {
+    max-width: 960px;
+    margin: 80px auto;
+    padding: 0 24px;
+    color: #f0f0f0;
+  }
+  
+  .section h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: #f5f0e8;
+  }
+  
+  .section p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #c9c9c9;
+  }
+
+  /* 联系我们/预约区块 — 高亮版 */
+  .section-contact {
+    width: 100%;
+    background: #1a1a1a;   /* 强调颜色区块 */
+    padding: 80px 0;
+    border-top: 1px solid #3c5f46;
+    border-bottom: 1px solid #3c5f46;
+  }
+  
+  .section-contact .contact-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  
+  .contact-phone {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 12px 0;
+    background: #3c5f46;
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+  }
+  
+  .contact-phone:hover {
+    background: #2f4a36;
+    color: #c9a663;
+  }
+  
+  
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .site-header {
+      padding: 0 16px;
+    }
+  
+    .nav {
+      display: none; /* 简单处理：小屏先隐藏导航，后续可以做折叠菜单 */
+    }
+  
+    .hero {
+      height: 70vh;
+      min-height: 460px;
+    }
+  
+    .hero-content h1 {
+      font-size: 30px;
+    }
+  
+    .hero-content p {
+      font-size: 16px;
+    }
+  
+    .hero-buttons {
+      flex-direction: column;
+    }
+  
+    .btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+  
